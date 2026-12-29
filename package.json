@@ -1,0 +1,57 @@
+{
+  "name": "@fanoutrelay/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the FanoutRelay webhook router, audit logs API, and HTML-to-PDF API.",
+  "license": "MIT",
+  "author": {
+    "name": "FanoutRelay",
+    "url": "https://fanoutrelay.com"
+  },
+  "homepage": "https://fanoutrelay.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fanoutrelay/fanoutrelay-mcp.git"
+  },
+  "bugs": {
+    "url": "https://fanoutrelay.com/contact"
+  },
+  "keywords": [
+    "fanoutrelay",
+    "mcp",
+    "webhooks",
+    "audit-logs",
+    "html-to-pdf"
+  ],
+  "type": "module",
+  "bin": {
+    "fanoutrelay-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run lint && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
